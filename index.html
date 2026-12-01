@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Você não precisa<br>passar por isso <em>sozinho.</em></h1>
+  <p class="lead">No Ponto Seguro, você encontra um espaço de acolhimento para desabafar, conversar e ser ouvido.</p>
+</section>
+
+<section class="choices" aria-label="Escolha como deseja participar">
+  <form method="post" action="{{ url_for('entrar') }}">
+    <input type="hidden" name="papel" value="ouvinte">
+    <button class="choice" type="submit">
+      <span class="choice-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M12 35v-7a20 20 0 0 1 40 0v7"/><rect x="7" y="32" width="12" height="20" rx="5"/><rect x="45" y="32" width="12" height="20" rx="5"/><path d="M52 48c0 7-6 10-14 10h-5"/></svg>
+      </span>
+      <span class="choice-copy"><b>Sou Ouvinte</b><small>Quero oferecer apoio<br>e ouvir quem precisa.</small></span>
+      <span class="arrow" aria-hidden="true">➜</span>
+    </button>
+  </form>
+  <form method="post" action="{{ url_for('entrar') }}">
+    <input type="hidden" name="papel" value="estudante">
+    <button class="choice" type="submit">
+      <span class="choice-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="m4 24 28-14 28 14-28 14L4 24Z"/><path d="M15 31v14c10 9 24 9 34 0V31M58 26v17"/></svg>
+      </span>
+      <span class="choice-copy"><b>Sou Estudante</b><small>Quero conversar e<br>receber apoio.</small></span>
+      <span class="arrow" aria-hidden="true">➜</span>
+    </button>
+  </form>
+</section>
+
+<section class="features" aria-label="Características do Ponto Seguro">
+  <div class="feature"><span class="feature-icon">♙</span><b>Anônimo<br>por padrão</b></div>
+  <div class="feature"><span class="feature-icon">♢</span><b>Ambiente<br>de respeito</b></div>
+  <div class="feature"><span class="feature-icon">♡</span><b>Acolhimento<br>sem julgamentos</b></div>
+  <div class="feature"><span class="feature-icon">♧</span><b>Uma rede de apoio<br>para você</b></div>
+</section>
+
+<section class="safety-note">
+  <div><b>Um espaço de escuta entre estudantes</b><p>Não compartilhe informações pessoais. Esta plataforma é um protótipo de apoio entre pares e não substitui acompanhamento profissional.</p></div>
+  <div class="cvv"><b>CVV 188</b><small>Ligação gratuita, 24 horas · <a href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a></small></div>
+</section>
+{% endblock %}

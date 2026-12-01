@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Avaliação anônima — Ponto Seguro{% endblock %}
+{% block content %}
+<section class="waiting">
+  <div class="orbit"><span>✓</span></div>
+  <div class="eyebrow">AVALIAÇÃO ANÔNIMA E OPCIONAL</div>
+  <h1>Esta conversa <em>ajudou?</em></h1>
+  <p class="lead">Sua resposta não fica vinculada ao conteúdo da conversa ou ao seu código temporário.</p>
+  <form method="post" class="rating-options">
+    <button class="rating-button rating-primary" name="resposta" value="Sim">Sim</button>
+    <button class="rating-button" name="resposta" value="Um pouco">Um pouco</button>
+    <button class="rating-button" name="resposta" value="Não">Não</button>
+    <a class="back-link" href="{{ url_for('index') }}">Pular avaliação</a>
+  </form>
+</section>
+{% endblock %}

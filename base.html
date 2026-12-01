@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dceeff">
+  <title>{% block title %}Ponto Seguro — Rede Anônima de Apoio Emocional{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}" aria-label="Ponto Seguro, página inicial">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><path d="M32 54 10 34C-1 22 8 7 21 10c5 1 9 5 11 10 3-6 8-10 14-10 12 0 19 14 8 25L32 54Z"/></svg>
+    </span>
+    <span class="brand-name">Ponto Seguro</span>
+  </a>
+  <span class="brand-description">Rede anônima de apoio emocional</span>
+  <span class="top-note"><span class="shield">✓</span> Apoio com privacidade</span>
+</header>
+<main class="page">
+  {% with notices = get_flashed_messages() %}
+    {% if notices %}<div class="notice" role="status">{{ notices[0] }}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Ponto Seguro · Um espaço de escuta, respeito e acolhimento</footer>
+</body>
+</html>

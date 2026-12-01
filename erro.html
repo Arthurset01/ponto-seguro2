@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Página indisponível — Ponto Seguro{% endblock %}
+{% block content %}
+<section class="waiting">
+  <div class="orbit"><span>!</span></div>
+  <h1>Não foi possível abrir esta página.</h1>
+  <p class="lead">Volte ao início do Ponto Seguro e tente novamente.</p>
+  <a class="back-link" href="{{ url_for('index') }}">Voltar ao início</a>
+</section>
+{% endblock %}

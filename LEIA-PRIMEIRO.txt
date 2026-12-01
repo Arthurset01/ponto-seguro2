@@ -1,0 +1,22 @@
+PONTO SEGURO — NOVO REPOSITÓRIO
+
+1. Baixe e extraia o ZIP.
+2. Crie um repositório vazio no GitHub.
+3. Envie o CONTEÚDO da pasta ponto-seguro para a raiz do repositório.
+4. Abra Code > Codespaces > Create codespace on main.
+5. No terminal execute:
+   pip install -r requirements.txt
+6. Configure SECRET_KEY como segredo do Codespaces (veja README.md).
+7. Execute:
+   python app.py
+8. Abra Ports > porta 5000.
+9. Teste com duas sessões separadas: uma como estudante e outra como ouvinte.
+
+A estrutura já está organizada:
+- templates/ contém todas as páginas HTML.
+- static/ contém o CSS.
+- app.py contém o servidor Flask e as rotas.
+
+ATENÇÃO:
+É um protótipo acadêmico, não atendimento profissional. Use somente mensagens fictícias.
+O README.md explica a configuração da chave, criptografia, privacidade e testes.

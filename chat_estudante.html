@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Conversa — Ponto Seguro{% endblock %}
+{% block content %}
+<section class="chat-shell">
+  <div class="chat-head">
+    <div>
+      <span class="eyebrow">{{ "ÁREA DO ESTUDANTE" if papel == "estudante" else "ÁREA DO OUVINTE" }}</span>
+      <h1>{{ "Seu espaço de conversa." if papel == "estudante" else "Espaço de escuta." }}</h1>
+      <p class="chat-subtitle">{{ "Você pode falar no seu ritmo. A outra pessoa está aqui para ouvir com respeito." if papel == "estudante" else "Ouça com atenção, respeito e sem julgamentos. Não tente substituir ajuda profissional." }}</p>
+    </div>
+    <span class="secure">● sala conectada</span>
+  </div>
+  <div class="identity">Código temporário: <b>{{ anon }}</b> <span>· não compartilhe dados pessoais</span></div>
+  <div id="messages" class="messages">
+    <div class="welcome-note">A conversa começou. Gentileza e respeito fazem parte deste espaço. 💙</div>
+  </div>
+  <form id="send-form" class="composer">
+    <textarea id="message" maxlength="1200" placeholder="Escreva com calma… (máx. 1.200 caracteres)" required></textarea>
+    <button type="submit">Enviar <span>➜</span></button>
+  </form>
+  <div id="feedback" class="feedback" aria-live="polite"></div>
+  <div class="chat-bottom">
+    <span>Conversa temporária · o histórico é apagado ao encerrar.</span>
+    <form method="post" action="{{ url_for('encerrar') }}" onsubmit="return confirm('Encerrar a conversa e apagar o histórico desta sala?')">
+      <button class="end-button" type="submit">Encerrar conversa ×</button>
+    </form>
+  </div>
+</section>
+
+<div id="risk-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="risk-title">
+  <div class="modal-card">
+    <div class="modal-symbol">♡</div>
+    <span class="eyebrow">VOCÊ MERECE APOIO</span>
+    <h2 id="risk-title">Não precisa enfrentar isso sem ajuda.</h2>
+    <p>Este espaço oferece acolhimento entre colegas, mas não substitui ajuda profissional. Se você estiver em perigo imediato, procure um adulto de confiança ou o serviço de emergência local.</p>
+    <div class="cvv-large">CVV <b>188</b><small>Ligação gratuita · atendimento 24 horas</small></div>
+    <p>Também há atendimento por chat em <a href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a>.</p>
+    <button type="button" id="close-risk">Entendi</button>
+  </div>
+</div>
+
+<script>
+const list = document.getElementById("messages");
+const feedback = document.getElementById("feedback");
+const ownRole = {{ papel|tojson }};
+let lastRendered = "";
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
+
+async function loadMessages() {
+  try {
+    const response = await fetch("{{ url_for('mensagens') }}", {cache:"no-store"});
+    if (!response.ok) {
+      if (response.status === 403) location.href = "{{ url_for('index') }}";
+      return;
+    }
+    const data = await response.json();
+    const signature = JSON.stringify(data.mensagens);
+    if (signature === lastRendered) return;
+    lastRendered = signature;
+    list.innerHTML =
+      '<div class="welcome-note">A conversa começou. Gentileza e respeito fazem parte deste espaço. 💙</div>' +
+      data.mensagens.map(message => {
+        const mine = message.papel === ownRole;
+        const label = mine ? "Você" : (ownRole === "estudante" ? "Pessoa ouvinte" : "Estudante");
+        return `<div class="bubble ${mine ? "mine" : "theirs"}"><small>${label}</small><p>${escapeHtml(message.conteudo)}</p></div>`;
+      }).join("");
+    list.scrollTop = list.scrollHeight;
+  } catch (error) {
+    feedback.textContent = "A conexão foi interrompida. Tentando atualizar…";
+  }
+}
+
+document.getElementById("send-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const field = document.getElementById("message");
+  const text = field.value.trim();
+  if (!text) return;
+  const body = new URLSearchParams({mensagem:text});
+  try {
+    const response = await fetch("{{ url_for('enviar') }}", {
+      method:"POST",
+      headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      feedback.textContent = data.erro || "Não foi possível enviar a mensagem.";
+      return;
+    }
+    field.value = "";
+    feedback.textContent = "Mensagem enviada.";
+    if (data.risco) document.getElementById("risk-modal").classList.remove("hidden");
+    await loadMessages();
+  } catch (error) {
+    feedback.textContent = "Falha de conexão. Tente novamente.";
+  }
+});
+
+document.getElementById("close-risk").addEventListener("click", () => {
+  document.getElementById("risk-modal").classList.add("hidden");
+});
+
+loadMessages();
+setInterval(loadMessages, 1800);
+</script>
+{% endblock %}

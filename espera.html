@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Aguardando conexão — Ponto Seguro{% endblock %}
+{% block content %}
+<section class="waiting">
+  <div class="orbit"><span>♡</span></div>
+  <div class="eyebrow">CONEXÃO ENTRE PARTICIPANTES</div>
+  <h1>Estamos procurando<br><em>alguém para conversar.</em></h1>
+  <p class="lead">Você entrou como <b>{{ 'estudante' if papel == 'estudante' else 'ouvinte' }}</b>. Assim que alguém com o outro perfil estiver disponível, a conversa começa.</p>
+  <div class="queue"><span class="pulse"></span> aguardando pareamento anônimo…</div>
+  <form action="{{ url_for('encerrar') }}" method="post">
+    <button class="text-button" type="submit">Cancelar e sair</button>
+  </form>
+  <p id="wait-error" class="feedback" aria-live="polite"></p>
+</section>
+<script>
+async function verificar(){
+  try {
+    const r = await fetch("{{ url_for('status') }}", {cache:"no-store"});
+    const d = await r.json();
+    if (d.pareado) { location.href = d.url; return; }
+    if (d.encerrado) {
+      document.getElementById("wait-error").textContent = "Sua espera foi encerrada. Volte ao início e tente novamente.";
+    }
+  } catch(e) {
+    document.getElementById("wait-error").textContent = "Não foi possível atualizar a fila. Verifique sua conexão.";
+  }
+}
+verificar();
+setInterval(verificar, 1800);
+</script>
+{% endblock %}
